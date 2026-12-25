@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-swipe-cards/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-swipe-cards/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-swipe-cards"><img src="https://jitpack.io/v/halilozel1903/compose-swipe-cards.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -28,6 +28,14 @@ Captured from the sample app on an Android emulator by CI.
 | The deck | Dragging right | After two likes | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/deck-light.png" alt="Stack of travel destination cards with action buttons" width="260"> | <img src="docs/screenshots/dragging-light.png" alt="Top card dragged to the right with the LIKE label" width="260"> | <img src="docs/screenshots/liked-light.png" alt="The stack after two cards were liked" width="260"> | <img src="docs/screenshots/dragging-dark.png" alt="Dragging in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/deck-dark.png" alt="Stack of travel destination cards with action buttons, in dark mode" width="260"> <img src="docs/screenshots/liked-dark.png" alt="The stack after two cards were liked, in dark mode" width="260">
+
+</details>
 
 ## Why
 
@@ -64,9 +72,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-swipe-cards:compose-swipe-cards:1.0.0")
+    implementation("com.github.halilozel1903.compose-swipe-cards:compose-swipe-cards:1.1.0")
     // Pure Kotlin decision and geometry logic only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.compose-swipe-cards:compose-swipe-cards-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-swipe-cards:compose-swipe-cards-core:1.1.0")
 }
 ```
 
@@ -207,9 +215,20 @@ adb shell am start -n io.github.halilozel1903.swipecards.sample/.MainActivity --
 | `swipecards` | Compose: `SwipeCardStack`, `SwipeCardState`, default overlays. Published as `compose-swipe-cards` |
 | `sample` | A travel destinations deck with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Compose animation (`Animatable`, springs) · Pointer input and `VelocityTracker` · Material 3 (sample) · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Compose animation (`Animatable`, springs) · Pointer input and `VelocityTracker` · Material 3 (sample) · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
